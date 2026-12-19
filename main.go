@@ -1,20 +1,41 @@
 package main
 
 import (
+	"bufio"
 	"fmt"
+	"os"
+	"strings"
+
+	"github.com/diiasts1/assignment1/bank"
+	"github.com/diiasts1/assignment1/company"
+	"github.com/diiasts1/assignment1/library"
+	"github.com/diiasts1/assignment1/shapes"
 )
 
-// TIP <p>To run your code, right-click the code and select <b>Run</b>.</p> <p>Alternatively, click
-// the <icon src="AllIcons.Actions.Execute"/> icon in the gutter and select the <b>Run</b> menu item from here.</p>
 func main() {
-	//TIP <p>Press <shortcut actionId="ShowIntentionActions"/> when your caret is at the underlined text
-	// to see how the IDE suggests fixing the warning.</p><p>Alternatively, if available, click the lightbulb to view possible fixes.</p>
-	s := "gopher"
-	fmt.Println("Hello and welcome, %s!", s)
+	reader := bufio.NewReader(os.Stdin)
 
-	for i := 1; i <= 5; i++ {
-		//TIP <p>To start your debugging session, right-click your code in the editor and select the Debug option.</p> <p>We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-		// for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.</p>
-		fmt.Println("i =", 100/i)
+	for {
+		fmt.Println("\n===== Assignment 1 =====")
+		fmt.Println("1. Library  2. Shapes  3. Company  4. Bank  0. Exit")
+		fmt.Print("> ")
+		text, _ := reader.ReadString('\n')
+		choice := strings.TrimSpace(text)
+
+		switch choice {
+		case "1":
+			library.Menu(reader)
+		case "2":
+			shapes.ShowShapes()
+		case "3":
+			company.ShowCompany()
+		case "4":
+			bank.Menu(reader)
+		case "0":
+			fmt.Println("Bye!")
+			return
+		default:
+			fmt.Println("Wrong option.")
+		}
 	}
 }
